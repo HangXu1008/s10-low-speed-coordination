@@ -14,7 +14,7 @@
 
 [三轴原版与协调版 GIF](s10_lateral_sim_trial/s10-all-low-speed-comparison.gif) · [下载已验证的复现包](s10-low-speed-sim.zip?raw=true)
 
-控制框图展示相同 PPO 输出如何分别走原版旁路和低速协调分支。
+黑白控制框图标出原策略动作映射、接触轮速计算、低速目标融合和关节 PD 的控制律。PPO 与协调层每 20 ms 更新一次，关节 PD 每 1 ms 计算一次力矩。
 
 ![S10 控制框图](s10_lateral_sim_trial/s10-control-block-diagram.png)
 
