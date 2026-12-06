@@ -35,6 +35,20 @@ KP = np.tile([80.0, 80.0, 80.0, 0.0], 4)
 KD = np.tile([2.0, 2.0, 2.0, 0.8], 4)
 
 
+def load_simulation(model_path=MODEL_PATH, policy_path=POLICY_PATH):
+    model = mujoco.MjModel.from_xml_path(str(model_path))
+    model.opt.timestep = PHYSICS_DT
+    actuator_order = tuple(model.actuator(i).name for i in range(model.nu))
+    if actuator_order != tuple(f"{joint}_joint" for joint in JOINT_NAMES):
+        raise ValueError(f"Unexpected actuator order: {actuator_order}")
+
+    options = onnxruntime.SessionOptions()
+    options.intra_op_num_threads = 1
+    options.inter_op_num_threads = 1
+    session = onnxruntime.InferenceSession(str(policy_path), options, providers=["CPUExecutionProvider"])
+    return model, session
+
+
 def initial_data(model):
     data = mujoco.MjData(model)
     # SDK stand height and two 0.18 m links, with the wheel touching flat ground.
@@ -234,16 +248,7 @@ def main():
             output_dir = TRIAL_DIR / "results"
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
-    model.opt.timestep = PHYSICS_DT
-    actuator_order = tuple(model.actuator(i).name for i in range(model.nu))
-    if actuator_order != tuple(f"{joint}_joint" for joint in JOINT_NAMES):
-        raise ValueError(f"Unexpected actuator order: {actuator_order}")
-
-    options = onnxruntime.SessionOptions()
-    options.intra_op_num_threads = 1
-    options.inter_op_num_threads = 1
-    session = onnxruntime.InferenceSession(str(POLICY_PATH), options, providers=["CPUExecutionProvider"])
+    model, session = load_simulation()
 
     summary = {}
     for name in trial_names:

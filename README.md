@@ -14,6 +14,10 @@
 
 [三轴原版与协调版 GIF](s10_lateral_sim_trial/s10-all-low-speed-comparison.gif) · [下载已验证的复现包](s10-low-speed-sim.zip?raw=true)
 
+控制框图展示相同 PPO 输出如何分别走原版旁路和低速协调分支。
+
+![S10 控制框图](s10_lateral_sim_trial/s10-control-block-diagram.png)
+
 ## 环境和基线
 
 验证环境为 Windows x64、Python 3.12.7、MuJoCo 3.5.0、ONNX Runtime 1.31.1、NumPy 2.4.2、SciPy 1.17.1、Pillow 12.1.1。Pillow 用于生成 GIF，复算速度数据使用 CPU。
@@ -45,6 +49,20 @@ python s10_lateral_sim_trial/compare.py --command 0 0 0.05 --duration 8 --captur
 ```text
 python s10_lateral_sim_trial/compare.py --command 1 0 0 --duration 8 --output-dir replay/forward-1mps
 ```
+
+## 三轴扫速
+
+沿用相同平地模型、站立初态、预热时间和采样窗口。三个方向分别运行 25 个正向固定指令，由 `0.05` 到 `1.00`，常规间隔 `0.05`，并在 `0.075` 门限附近加密。线速度单位为 m/s，偏航角速度单位为 rad/s。共 75 组原版与协调版配对试验。
+
+门限外的 63 组配对中，两版采样记录逐点一致。门限内每轴有 4 个测点，协调版对应轴的 RMSE 均低于原版。侧移均值仍偏高，偏航均值仍偏低。门限两侧相邻测点的跟踪均值发生突变。
+
+```text
+python s10_lateral_sim_trial/speed_sweep.py --output replay/speed-sweep.csv
+```
+
+[扫速 CSV](s10_lateral_sim_trial/speed-sweep.csv)记录对应轴均值、相对跟踪偏差、标准差、RMSE、三轴响应、最低机身高度、最大横滚或俯仰绝对角及两版采样逐点比较。速度指令以 SI 单位直接送入仿真策略观测。默认 SDK 键盘路径的策略输入上限为左移 `0.30 m/s` 和转向 `0.60 rad/s`，超出对应范围的测点用于仿真输入扫描。每个工况从站立开始，运动中阶跃切换需另行验证。
+
+## 生成三轴 GIF
 
 在有可用 OpenGL 渲染上下文的环境下，可从复跑结果重建 GIF。
 
