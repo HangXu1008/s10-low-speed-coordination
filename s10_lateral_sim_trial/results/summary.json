@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "command": [
+      0.0,
+      0.05,
+      0.0
+    ],
+    "trial_duration_s": 8.0,
+    "measurement_start_s": 2.0,
+    "measurement_samples": 300,
+    "mean_body_velocity_m_s": [
+      -0.007006348901228239,
+      5.050927112164328e-05,
+      0.0001601789140211342
+    ],
+    "body_velocity_std_m_s": [
+      0.0005041555826225829,
+      3.4116554656515206e-05,
+      0.0001337369999635614
+    ],
+    "mean_body_yaw_rad_s": -0.005131647499752208,
+    "displacement_start_frame_m": [
+      -0.05241523422032322,
+      0.002499436561231073,
+      0.0025334223035575754
+    ],
+    "yaw_change_rad": -0.04251825205335422,
+    "minimum_height_m": 0.42341523801188236,
+    "peak_abs_roll_pitch_rad": [
+      0.0020397208081764833,
+      0.0034537031182497735
+    ],
+    "mean_wheel_normal_load_n": [
+      40.712473167059805,
+      51.05542983081836,
+      63.92719845711189,
+      30.570155596476912
+    ],
+    "fraction_at_least_three_wheels_above_1n": 1.0,
+    "fraction_all_wheels_above_1n": 1.0,
+    "fraction_planned_swing_below_8n": null
+  },
+  "coordinated": {
+    "command": [
+      0.0,
+      0.05,
+      0.0
+    ],
+    "trial_duration_s": 8.0,
+    "measurement_start_s": 2.0,
+    "measurement_samples": 300,
+    "mean_body_velocity_m_s": [
+      0.007810496952386322,
+      0.058265350542263776,
+      0.0009452646110222148
+    ],
+    "body_velocity_std_m_s": [
+      0.10438079717496404,
+      0.04009762140928345,
+      0.036355736158230664
+    ],
+    "mean_body_yaw_rad_s": 0.016808758095889872,
+    "displacement_start_frame_m": [
+      -0.006977053246329908,
+      0.37067815025132084,
+      -0.05160022909868056
+    ],
+    "yaw_change_rad": 0.0016459205108402541,
+    "minimum_height_m": 0.36104490926784844,
+    "peak_abs_roll_pitch_rad": [
+      0.08110038869186673,
+      0.08146292233875174
+    ],
+    "mean_wheel_normal_load_n": [
+      54.60797688442414,
+      37.623897387042355,
+      38.71644804843648,
+      54.57798696636895
+    ],
+    "fraction_at_least_three_wheels_above_1n": 0.9733333333333334,
+    "fraction_all_wheels_above_1n": 0.6966666666666667,
+    "fraction_planned_swing_below_8n": 0.7217391304347827
+  }
+}

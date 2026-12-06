@@ -1,0 +1,90 @@
+{
+  "baseline": {
+    "command": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "trial_duration_s": 8.0,
+    "measurement_start_s": 2.0,
+    "measurement_samples": 300,
+    "mean_body_velocity_m_s": [
+      0.0122759842721623,
+      6.409432896395254e-05,
+      0.00022450452109120156
+    ],
+    "body_velocity_std_m_s": [
+      0.0007299371837160869,
+      4.0934786549333516e-05,
+      0.00016094994338797524
+    ],
+    "mean_body_yaw_rad_s": -0.006414853644292336,
+    "body_yaw_rate_std_rad_s": 8.025037423831602e-05,
+    "displacement_start_frame_m": [
+      0.10430293614712229,
+      -0.0019590638391026923,
+      0.003297093785395
+    ],
+    "net_planar_drift_m": 0.10432133252617294,
+    "peak_planar_excursion_m": 0.10432133252617294,
+    "yaw_change_rad": -0.0525031898555308,
+    "minimum_height_m": 0.42344333258332034,
+    "peak_abs_roll_pitch_rad": [
+      0.002924911277928925,
+      0.0018724198534052494
+    ],
+    "mean_wheel_normal_load_n": [
+      39.49760232292033,
+      52.06581821751869,
+      64.78621946269868,
+      29.913058300941078
+    ],
+    "fraction_at_least_three_wheels_above_1n": 1.0,
+    "fraction_all_wheels_above_1n": 1.0,
+    "fraction_planned_swing_below_8n": null
+  },
+  "coordinated": {
+    "command": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "trial_duration_s": 8.0,
+    "measurement_start_s": 2.0,
+    "measurement_samples": 300,
+    "mean_body_velocity_m_s": [
+      0.04989958397647565,
+      -1.2045982122153432e-05,
+      -0.0003067340600873486
+    ],
+    "body_velocity_std_m_s": [
+      0.00011244912495427558,
+      6.281271219949439e-05,
+      0.00013205130079028772
+    ],
+    "mean_body_yaw_rad_s": 0.00010608655677514553,
+    "body_yaw_rate_std_rad_s": 0.0002757058738740355,
+    "displacement_start_frame_m": [
+      0.38276702770654,
+      -0.0003583181918552546,
+      -0.014734654798023383
+    ],
+    "net_planar_drift_m": 0.38276719542200294,
+    "peak_planar_excursion_m": 0.38276719542200294,
+    "yaw_change_rad": 0.0009327469061637759,
+    "minimum_height_m": 0.4087102440723331,
+    "peak_abs_roll_pitch_rad": [
+      0.00979842780407826,
+      0.0018724198534052494
+    ],
+    "mean_wheel_normal_load_n": [
+      52.515679958338936,
+      39.03830581210649,
+      53.81331488274229,
+      40.94071987764304
+    ],
+    "fraction_at_least_three_wheels_above_1n": 1.0,
+    "fraction_all_wheels_above_1n": 1.0,
+    "fraction_planned_swing_below_8n": null
+  }
+}
